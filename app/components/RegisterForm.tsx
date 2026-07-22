@@ -26,6 +26,7 @@ export default function RegisterForm() {
             email,
             password: Math.random().toString(36).slice(-12) + "A1!", // senha temporaria
             role: "MERCHANT",
+            source: 'landing'
           }),
         },
       );
