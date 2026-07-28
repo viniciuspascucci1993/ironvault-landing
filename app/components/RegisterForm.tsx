@@ -7,6 +7,7 @@ export default function RegisterForm() {
   const [email, setEmail] = useState("");
   const [business, setBusiness] = useState("");
   const [phone, setPhone] = useState("");
+  const [segment, setSegment] = useState("");
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
@@ -26,7 +27,10 @@ export default function RegisterForm() {
             email,
             password: Math.random().toString(36).slice(-12) + "A1!", // senha temporaria
             role: "MERCHANT",
-            source: 'landing'
+            source: "landing",
+            businessName: business,
+            phone,
+            segment, // ← adiciona
           }),
         },
       );
@@ -60,54 +64,75 @@ export default function RegisterForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <div>
-        <label className="text-slate-300 text-sm mb-1 block">
-          Nome completo
-        </label>
-        <input
-          type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          className="w-full bg-slate-700 text-white rounded-lg px-4 py-2.5 border border-slate-600 focus:outline-none focus:border-indigo-500"
-          placeholder="Seu nome"
-          required
-        />
-      </div>
-      <div>
-        <label className="text-slate-300 text-sm mb-1 block">E-mail</label>
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className="w-full bg-slate-700 text-white rounded-lg px-4 py-2.5 border border-slate-600 focus:outline-none focus:border-indigo-500"
-          placeholder="seu@email.com"
-          required
-        />
-      </div>
-      <div>
-        <label className="text-slate-300 text-sm mb-1 block">
-          Nome do negócio
-        </label>
-        <input
-          type="text"
-          value={business}
-          onChange={(e) => setBusiness(e.target.value)}
-          className="w-full bg-slate-700 text-white rounded-lg px-4 py-2.5 border border-slate-600 focus:outline-none focus:border-indigo-500"
-          placeholder="Sua empresa ou loja"
-          required
-        />
-      </div>
-      <div>
-        <label className="text-slate-300 text-sm mb-1 block">
-          Telefone (opcional)
-        </label>
-        <input
-          type="tel"
-          value={phone}
-          onChange={(e) => setPhone(e.target.value)}
-          className="w-full bg-slate-700 text-white rounded-lg px-4 py-2.5 border border-slate-600 focus:outline-none focus:border-indigo-500"
-          placeholder="(11) 99999-9999"
-        />
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label className="text-slate-300 text-sm mb-1 block">
+            Nome completo
+          </label>
+          <input
+            type="text"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className="w-full bg-slate-700 text-white rounded-lg px-4 py-2.5 border border-slate-600 focus:outline-none focus:border-indigo-500"
+            placeholder="Seu nome"
+            required
+          />
+        </div>
+        <div>
+          <label className="text-slate-300 text-sm mb-1 block">E-mail</label>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full bg-slate-700 text-white rounded-lg px-4 py-2.5 border border-slate-600 focus:outline-none focus:border-indigo-500"
+            placeholder="seu@email.com"
+            required
+          />
+        </div>
+        <div>
+          <label className="text-slate-300 text-sm mb-1 block">
+            Nome do negócio
+          </label>
+          <input
+            type="text"
+            value={business}
+            onChange={(e) => setBusiness(e.target.value)}
+            className="w-full bg-slate-700 text-white rounded-lg px-4 py-2.5 border border-slate-600 focus:outline-none focus:border-indigo-500"
+            placeholder="Sua empresa ou loja"
+            required
+          />
+        </div>
+        <div>
+          <label className="text-slate-300 text-sm mb-1 block">
+            Telefone (opcional)
+          </label>
+          <input
+            type="tel"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            className="w-full bg-slate-700 text-white rounded-lg px-4 py-2.5 border border-slate-600 focus:outline-none focus:border-indigo-500"
+            placeholder="(11) 99999-9999"
+          />
+        </div>
+
+        <div>
+          <label className="text-slate-300 text-sm mb-1 block">
+            Segmento (opcional)
+          </label>
+          <select
+            value={segment}
+            onChange={(e) => setSegment(e.target.value)}
+            className="w-full bg-slate-700 text-white rounded-lg px-4 py-2.5 border border-slate-600 focus:outline-none focus:border-indigo-500"
+          >
+            <option value="">Selecione o segmento</option>
+            <option value="calcados">Calçados</option>
+            <option value="cosmeticos">Cosméticos</option>
+            <option value="roupas">Roupas</option>
+            <option value="alimentos">Alimentos</option>
+            <option value="eletronicos">Eletrônicos</option>
+            <option value="outros">Outros</option>
+          </select>
+        </div>
       </div>
 
       {error && <p className="text-red-400 text-sm">{error}</p>}
